@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studiestart 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #1a2e6e;
+      --accent: #f5a623;
+      --light: #f4f6fb;
+      --text: #1c1c2e;
+      --muted: #6b7280;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: var(--text);
+      background: var(--light);
+    }
+
+    /* NAV */
+    nav {
+      background: var(--primary);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav .logo {
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    nav .logo span { color: var(--accent); }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+    nav ul a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    nav ul a:hover { color: var(--accent); }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #2d4fa1 100%);
+      color: #fff;
+      text-align: center;
+      padding: 7rem 2rem 6rem;
+    }
+    .hero .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.8);
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+    .hero .cta {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.9rem 2.2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .hero .cta:hover { opacity: 0.9; transform: translateY(-2px); }
+
+    /* INFO STRIP */
+    .info-strip {
+      background: var(--accent);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      padding: 1.2rem 2rem;
+    }
+    .info-strip .item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+    .info-strip .item svg { flex-shrink: 0; }
+
+    /* SECTIONS */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .lead {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 640px;
+      margin-bottom: 3rem;
+    }
+
+    /* CARDS */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+    .card .icon {
+      width: 48px;
+      height: 48px;
+      background: var(--light);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.2rem;
+    }
+    .card h3 { font-size: 1.1rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem; }
+    .card p { font-size: 0.92rem; color: var(--muted); line-height: 1.65; }
+
+    /* PROGRAM */
+    .program-bg { background: var(--primary); color: #fff; }
+    .program-bg h2, .program-bg .section-label { color: #fff; }
+    .program-bg .section-label { color: var(--accent); }
+    .program-bg .lead { color: rgba(255,255,255,0.7); }
+
+    .timeline { display: flex; flex-direction: column; gap: 1rem; }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+      background: rgba(255,255,255,0.07);
+      border-radius: 10px;
+      padding: 1.2rem 1.5rem;
+    }
+    .timeline-item .time {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--accent);
+      padding-top: 2px;
+    }
+    .timeline-item h4 { font-size: 1rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .timeline-item p { font-size: 0.88rem; color: rgba(255,255,255,0.65); line-height: 1.5; }
+
+    /* FAQ */
+    .faq-bg { background: #fff; }
+    details {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 1.2rem 0;
+    }
+    details:first-of-type { border-top: 1px solid #e5e7eb; }
+    summary {
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      color: var(--primary);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: '+';
+      font-size: 1.4rem;
+      color: var(--accent);
+      line-height: 1;
+    }
+    details[open] summary::after { content: '−'; }
+    details p {
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* CTA SECTION */
+    .cta-section {
+      background: linear-gradient(135deg, #f5a623 0%, #f7c062 100%);
+      text-align: center;
+      padding: 5rem 2rem;
+    }
+    .cta-section h2 { color: var(--primary); }
+    .cta-section p { color: var(--primary); opacity: 0.75; max-width: 500px; margin: 1rem auto 2rem; font-size: 1.05rem; line-height: 1.7; }
+    .cta-section .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      padding: 0.9rem 2.4rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: opacity 0.2s;
+    }
+    .cta-section .btn:hover { opacity: 0.85; }
+
+    /* FOOTER */
+    footer {
+      background: #111827;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.88rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    @media (max-width: 600px) {
+      nav ul { display: none; }
+      .timeline-item { grid-template-columns: 1fr; gap: 0.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Studie<span>start</span> 2026</div>
+    <ul>
+      <li><a href="#om">Om arrangementet</a></li>
+      <li><a href="#program">Program</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#pamelding">Påmelding</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="badge">Velkommen til studiene</div>
+    <h1>Studiestart <span>2026</span></h1>
+    <p>Alt du trenger for å starte studielivet på best mulig måte. Bli kjent med campus, medstudenter og fagmiljøet ditt.</p>
+    <a href="#pamelding" class="cta">Meld deg på nå</a>
+  </section>
+
+  <div class="info-strip">
+    <div class="item">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      Uke 33–34, august 2026
+    </div>
+    <div class="item">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+      Campus
+    </div>
+    <div class="item">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Åpent for alle nye studenter
+    </div>
+  </div>
+
+  <section id="om">
+    <div class="container">
+      <div class="section-label">Om arrangementet</div>
+      <h2>Starten på noe stort</h2>
+      <p class="lead">Studiestart 2026 er den offisielle velkomstuka for alle nye studenter. Her får du møte dine medstudenter, bli kjent med campus og alt det faglige og sosiale universitetet har å tilby.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="icon">🎓</div>
+          <h3>Faglig orientering</h3>
+          <p>Møt ditt institutt, få viktig informasjon om studieløpet ditt og lær hva som venter deg det første semesteret.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🤝</div>
+          <h3>Sosialt nettverk</h3>
+          <p>Bli kjent med medstudenter gjennom aktiviteter, fester og arrangementer organisert av studentforeningene.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🗺️</div>
+          <h3>Campusguiding</h3>
+          <p>Guidede turer rundt campus slik at du raskt finner frem til lesesaler, kantiner, bibliotek og viktige kontorer.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📋</div>
+          <h3>Praktisk info</h3>
+          <p>Hjelp til studentkort, IT-systemer, semesterregistrering og alt det praktiske du trenger på plass fra dag én.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="program" class="program-bg">
+    <div class="container">
+      <div class="section-label">Program</div>
+      <h2>Ukens høydepunkter</h2>
+      <p class="lead">Her er et utvalg av hva som skjer i studiestartuka. Fullstendig program publiseres i juni 2026.</p>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="time">Mandag</div>
+          <div>
+            <h4>Åpningsseremoni</h4>
+            <p>Offisiell velkomst fra rektor og studentparlamentet. Alle nye studenter samles i aulaen.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="time">Tirsdag</div>
+          <div>
+            <h4>Institutsorientering</h4>
+            <p>Møt ditt studieprogram, dine forelesere og bli kjent med fagplanen din.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="time">Onsdag</div>
+          <div>
+            <h4>Campusdag & stands</h4>
+            <p>Studentforeninger og organisasjoner presenterer seg. Meld deg inn og finn din plass i studentlivet.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="time">Torsdag</div>
+          <div>
+            <h4>Faglig-sosialt arrangement</h4>
+            <p>Gruppeaktiviteter på tvers av studieprogram – et perfekt sted å knytte nye vennskap.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="time">Fredag</div>
+          <div>
+            <h4>Studiestartfest</h4>
+            <p>Det store sosiale høydepunktet i uka. Felles feiring med musikk og moro.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq-bg">
+    <div class="container">
+      <div class="section-label">Spørsmål og svar</div>
+      <h2>Vanlige spørsmål</h2>
+      <p class="lead">Finner du ikke svaret du leter etter? Ta kontakt med oss.</p>
+
+      <details>
+        <summary>Må jeg delta på alle arrangementer?</summary>
+        <p>Nei, det meste er frivillig. Vi anbefaler likevel å delta på studieprogrammets faglige orientering, da det inneholder viktig informasjon om studieløpet ditt.</p>
+      </details>
+      <details>
+        <summary>Når åpner påmeldingen?</summary>
+        <p>Påmelding åpner 1. juni 2026. Du vil få e-post med lenke når du er tatt opp til studiet.</p>
+      </details>
+      <details>
+        <summary>Er studiestartuka gratis?</summary>
+        <p>De fleste arrangementer er gratis. Enkelte sosiale arrangementer kan ha en liten egenandel som dekker mat og drikke.</p>
+      </details>
+      <details>
+        <summary>Hva om jeg ikke kan møte opp den første dagen?</summary>
+        <p>Uka har arrangementer hver dag, så det er mulig å hoppe inn underveis. Sjekk programmet og still opp når du kan.</p>
+      </details>
+      <details>
+        <summary>Hvor finner jeg mer informasjon?</summary>
+        <p>Hold øye med nettsiden og følg oss på sosiale medier for oppdateringer frem mot studiestart.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="pamelding" class="cta-section">
+    <div class="container">
+      <h2>Klar for studiestart?</h2>
+      <p>Påmelding åpner 1. juni 2026. Legg deg på venteliste for å bli varslet med en gang det åpner.</p>
+      <a href="mailto:studiestart2026@example.com" class="btn">Kontakt oss</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Studiestart 2026 &mdash; Laget med ❤️ for nye studenter</p>
+  </footer>
+
+</body>
+</html>
